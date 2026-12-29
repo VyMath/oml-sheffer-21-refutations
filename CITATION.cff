@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use these countermodels, Lean 4 formal proofs, or verification artifacts, please cite them as below."
+type: software
+title: "Refutation of Three Open 3-Variable Length-21 Sheffer-Stroke Single-Axiom Candidates for Orthomodular Lattices and Lean 4 Verification of Acyclic Finite OMWAL Completeness"
+authors:
+  - family-names: Wang
+    given-names: Haotian
+repository-code: "https://github.com/Vvynot/oml-sheffer-21-refutations"
+version: 1.0.0
+date-released: 2026-12-29
+license: MIT
+keywords:
+  - orthomodular lattices
+  - Sheffer stroke
+  - single axioms
+  - finite countermodels
+  - Lean 4
+  - formal verification

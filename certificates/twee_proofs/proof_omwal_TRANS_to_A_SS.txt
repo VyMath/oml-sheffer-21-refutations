@@ -1,0 +1,317 @@
+The conjecture is true! Here is a proof.
+
+Axiom 1 (a0): f(X, Y) = f(Y, X).
+Axiom 2 (a4): f(X, f(X, X)) = f(Y, f(Y, Y)).
+Axiom 3 (a2): f(X, f(X, f(X, Y))) = f(X, Y).
+Axiom 4 (a3): f(f(X, X), f(X, X)) = X.
+Axiom 5 (a1): f(f(X, X), f(X, Y)) = X.
+Axiom 6 (a5): f(f(f(X, Y), f(Z, Y)), Y) = f(f(f(X, Y), f(Z, Y)), f(f(X, Y), f(Z, Y))).
+Axiom 7 (a6): f(f(f(f(X, f(f(Y, Z), f(Y, Z))), f(X, f(f(Y, Z), f(Y, Z)))), Z), f(f(f(X, f(f(Y, Z), f(Y, Z))), f(X, f(f(Y, Z), f(Y, Z)))), Z)) = f(f(X, f(f(Y, Z), f(Y, Z))), f(X, f(f(Y, Z), f(Y, Z)))).
+
+Lemma 8: f(f(Y, Y), Y) = f(X, f(X, X)).
+Proof:
+  f(f(Y, Y), Y)
+= { by axiom 1 (a0) R->L }
+  f(Y, f(Y, Y))
+= { by axiom 2 (a4) }
+  f(X, f(X, X))
+
+Lemma 9: f(X, f(Y, f(X, X))) = f(X, X).
+Proof:
+  f(X, f(Y, f(X, X)))
+= { by axiom 4 (a3) R->L }
+  f(f(f(X, X), f(X, X)), f(Y, f(X, X)))
+= { by axiom 1 (a0) }
+  f(f(f(X, X), f(X, X)), f(f(X, X), Y))
+= { by axiom 3 (a2) R->L }
+  f(f(f(X, X), f(X, X)), f(f(X, X), f(f(X, X), f(f(X, X), Y))))
+= { by axiom 1 (a0) R->L }
+  f(f(f(X, X), f(X, X)), f(f(X, X), f(f(X, X), f(Y, f(X, X)))))
+= { by axiom 5 (a1) }
+  f(X, X)
+
+Lemma 10: f(f(X, X), f(Y, X)) = X.
+Proof:
+  f(f(X, X), f(Y, X))
+= { by axiom 1 (a0) R->L }
+  f(f(X, X), f(X, Y))
+= { by axiom 5 (a1) }
+  X
+
+Lemma 11: f(X, f(f(Y, Y), Y)) = f(X, X).
+Proof:
+  f(X, f(f(Y, Y), Y))
+= { by lemma 8 }
+  f(X, f(Z, f(Z, Z)))
+= { by axiom 4 (a3) R->L }
+  f(f(f(X, X), f(X, X)), f(Z, f(Z, Z)))
+= { by axiom 2 (a4) R->L }
+  f(f(f(X, X), f(X, X)), f(X, f(X, X)))
+= { by lemma 10 }
+  f(X, X)
+
+Lemma 12: f(f(X, Y), f(X, X)) = X.
+Proof:
+  f(f(X, Y), f(X, X))
+= { by axiom 1 (a0) R->L }
+  f(f(X, X), f(X, Y))
+= { by axiom 5 (a1) }
+  X
+
+Lemma 13: f(f(f(X, X), X), Y) = f(Y, Y).
+Proof:
+  f(f(f(X, X), X), Y)
+= { by axiom 1 (a0) R->L }
+  f(Y, f(f(X, X), X))
+= { by lemma 11 }
+  f(Y, Y)
+
+Lemma 14: f(X, f(X, f(f(Y, Y), Y))) = f(f(Z, Z), Z).
+Proof:
+  f(X, f(X, f(f(Y, Y), Y)))
+= { by lemma 11 }
+  f(X, f(X, X))
+= { by axiom 2 (a4) }
+  f(W, f(W, W))
+= { by lemma 8 R->L }
+  f(f(Z, Z), Z)
+
+Lemma 15: f(f(X, X), f(f(Y, Y), Y)) = X.
+Proof:
+  f(f(X, X), f(f(Y, Y), Y))
+= { by lemma 11 }
+  f(f(X, X), f(X, X))
+= { by axiom 4 (a3) }
+  X
+
+Lemma 16: f(f(X, Y), f(Y, f(Y, X))) = Y.
+Proof:
+  f(f(X, Y), f(Y, f(Y, X)))
+= { by axiom 1 (a0) R->L }
+  f(f(Y, X), f(Y, f(Y, X)))
+= { by axiom 1 (a0) R->L }
+  f(f(Y, X), f(f(Y, X), Y))
+= { by lemma 12 R->L }
+  f(f(Y, X), f(f(Y, X), f(f(Y, X), f(Y, Y))))
+= { by axiom 3 (a2) }
+  f(f(Y, X), f(Y, Y))
+= { by lemma 12 }
+  Y
+
+Lemma 17: f(f(f(X, Y), f(X, Y)), X) = f(X, Y).
+Proof:
+  f(f(f(X, Y), f(X, Y)), X)
+= { by lemma 12 R->L }
+  f(f(f(X, Y), f(X, Y)), f(f(X, Y), f(X, X)))
+= { by axiom 5 (a1) }
+  f(X, Y)
+
+Lemma 18: f(f(f(X, Y), f(Z, Y)), f(f(X, Y), f(Z, Y))) = f(Y, f(f(X, Y), f(Z, Y))).
+Proof:
+  f(f(f(X, Y), f(Z, Y)), f(f(X, Y), f(Z, Y)))
+= { by axiom 6 (a5) R->L }
+  f(f(f(X, Y), f(Z, Y)), Y)
+= { by axiom 1 (a0) }
+  f(Y, f(f(X, Y), f(Z, Y)))
+
+Lemma 19: f(X, f(f(f(Y, Y), Y), f(X, Z))) = f(X, Z).
+Proof:
+  f(X, f(f(f(Y, Y), Y), f(X, Z)))
+= { by lemma 13 }
+  f(X, f(f(X, Z), f(X, Z)))
+= { by axiom 1 (a0) R->L }
+  f(X, f(f(Z, X), f(X, Z)))
+= { by axiom 1 (a0) R->L }
+  f(X, f(f(Z, X), f(Z, X)))
+= { by lemma 18 R->L }
+  f(f(f(Z, X), f(Z, X)), f(f(Z, X), f(Z, X)))
+= { by axiom 4 (a3) }
+  f(Z, X)
+= { by axiom 1 (a0) }
+  f(X, Z)
+
+Lemma 20: f(f(X, f(f(Y, f(f(Z, X), f(Z, X))), f(Y, f(f(Z, X), f(Z, X))))), f(X, f(f(Y, f(f(Z, X), f(Z, X))), f(Y, f(f(Z, X), f(Z, X)))))) = f(f(Y, f(f(Z, X), f(Z, X))), f(Y, f(f(Z, X), f(Z, X)))).
+Proof:
+  f(f(X, f(f(Y, f(f(Z, X), f(Z, X))), f(Y, f(f(Z, X), f(Z, X))))), f(X, f(f(Y, f(f(Z, X), f(Z, X))), f(Y, f(f(Z, X), f(Z, X))))))
+= { by axiom 1 (a0) R->L }
+  f(f(f(f(Y, f(f(Z, X), f(Z, X))), f(Y, f(f(Z, X), f(Z, X)))), X), f(X, f(f(Y, f(f(Z, X), f(Z, X))), f(Y, f(f(Z, X), f(Z, X))))))
+= { by axiom 1 (a0) R->L }
+  f(f(f(f(Y, f(f(Z, X), f(Z, X))), f(Y, f(f(Z, X), f(Z, X)))), X), f(f(f(Y, f(f(Z, X), f(Z, X))), f(Y, f(f(Z, X), f(Z, X)))), X))
+= { by axiom 7 (a6) }
+  f(f(Y, f(f(Z, X), f(Z, X))), f(Y, f(f(Z, X), f(Z, X))))
+
+Lemma 21: f(f(X, X), f(Y, f(f(X, Z), f(X, Z)))) = X.
+Proof:
+  f(f(X, X), f(Y, f(f(X, Z), f(X, Z))))
+= { by lemma 15 R->L }
+  f(f(X, X), f(f(f(Y, f(f(X, Z), f(X, Z))), f(Y, f(f(X, Z), f(X, Z)))), f(f(W, W), W)))
+= { by lemma 14 R->L }
+  f(f(X, X), f(f(f(Y, f(f(X, Z), f(X, Z))), f(Y, f(f(X, Z), f(X, Z)))), f(f(X, f(f(Y, f(f(X, Z), f(X, Z))), f(Y, f(f(X, Z), f(X, Z))))), f(f(X, f(f(Y, f(f(X, Z), f(X, Z))), f(Y, f(f(X, Z), f(X, Z))))), f(f(V, V), V)))))
+= { by lemma 17 R->L }
+  f(f(X, X), f(f(f(Y, f(f(X, Z), f(X, Z))), f(Y, f(f(X, Z), f(f(f(X, Z), f(X, Z)), X)))), f(f(X, f(f(Y, f(f(X, Z), f(X, Z))), f(Y, f(f(X, Z), f(X, Z))))), f(f(X, f(f(Y, f(f(X, Z), f(X, Z))), f(Y, f(f(X, Z), f(X, Z))))), f(f(V, V), V)))))
+= { by lemma 17 R->L }
+  f(f(X, X), f(f(f(Y, f(f(X, Z), f(X, Z))), f(Y, f(f(f(f(X, Z), f(X, Z)), X), f(f(f(X, Z), f(X, Z)), X)))), f(f(X, f(f(Y, f(f(X, Z), f(X, Z))), f(Y, f(f(X, Z), f(X, Z))))), f(f(X, f(f(Y, f(f(X, Z), f(X, Z))), f(Y, f(f(X, Z), f(X, Z))))), f(f(V, V), V)))))
+= { by lemma 17 R->L }
+  f(f(X, X), f(f(f(Y, f(f(X, Z), f(f(f(X, Z), f(X, Z)), X))), f(Y, f(f(f(f(X, Z), f(X, Z)), X), f(f(f(X, Z), f(X, Z)), X)))), f(f(X, f(f(Y, f(f(X, Z), f(X, Z))), f(Y, f(f(X, Z), f(X, Z))))), f(f(X, f(f(Y, f(f(X, Z), f(X, Z))), f(Y, f(f(X, Z), f(X, Z))))), f(f(V, V), V)))))
+= { by lemma 17 R->L }
+  f(f(X, X), f(f(f(Y, f(f(f(f(X, Z), f(X, Z)), X), f(f(f(X, Z), f(X, Z)), X))), f(Y, f(f(f(f(X, Z), f(X, Z)), X), f(f(f(X, Z), f(X, Z)), X)))), f(f(X, f(f(Y, f(f(X, Z), f(X, Z))), f(Y, f(f(X, Z), f(X, Z))))), f(f(X, f(f(Y, f(f(X, Z), f(X, Z))), f(Y, f(f(X, Z), f(X, Z))))), f(f(V, V), V)))))
+= { by lemma 20 R->L }
+  f(f(X, X), f(f(f(X, f(f(Y, f(f(f(f(X, Z), f(X, Z)), X), f(f(f(X, Z), f(X, Z)), X))), f(Y, f(f(f(f(X, Z), f(X, Z)), X), f(f(f(X, Z), f(X, Z)), X))))), f(X, f(f(Y, f(f(f(f(X, Z), f(X, Z)), X), f(f(f(X, Z), f(X, Z)), X))), f(Y, f(f(f(f(X, Z), f(X, Z)), X), f(f(f(X, Z), f(X, Z)), X)))))), f(f(X, f(f(Y, f(f(X, Z), f(X, Z))), f(Y, f(f(X, Z), f(X, Z))))), f(f(X, f(f(Y, f(f(X, Z), f(X, Z))), f(Y, f(f(X, Z), f(X, Z))))), f(f(V, V), V)))))
+= { by lemma 17 }
+  f(f(X, X), f(f(f(X, f(f(Y, f(f(X, Z), f(f(f(X, Z), f(X, Z)), X))), f(Y, f(f(f(f(X, Z), f(X, Z)), X), f(f(f(X, Z), f(X, Z)), X))))), f(X, f(f(Y, f(f(f(f(X, Z), f(X, Z)), X), f(f(f(X, Z), f(X, Z)), X))), f(Y, f(f(f(f(X, Z), f(X, Z)), X), f(f(f(X, Z), f(X, Z)), X)))))), f(f(X, f(f(Y, f(f(X, Z), f(X, Z))), f(Y, f(f(X, Z), f(X, Z))))), f(f(X, f(f(Y, f(f(X, Z), f(X, Z))), f(Y, f(f(X, Z), f(X, Z))))), f(f(V, V), V)))))
+= { by axiom 1 (a0) R->L }
+  f(f(X, X), f(f(f(X, f(f(Y, f(f(X, Z), f(X, f(f(X, Z), f(X, Z))))), f(Y, f(f(f(f(X, Z), f(X, Z)), X), f(f(f(X, Z), f(X, Z)), X))))), f(X, f(f(Y, f(f(f(f(X, Z), f(X, Z)), X), f(f(f(X, Z), f(X, Z)), X))), f(Y, f(f(f(f(X, Z), f(X, Z)), X), f(f(f(X, Z), f(X, Z)), X)))))), f(f(X, f(f(Y, f(f(X, Z), f(X, Z))), f(Y, f(f(X, Z), f(X, Z))))), f(f(X, f(f(Y, f(f(X, Z), f(X, Z))), f(Y, f(f(X, Z), f(X, Z))))), f(f(V, V), V)))))
+= { by lemma 9 }
+  f(f(X, X), f(f(f(X, f(f(Y, f(f(X, Z), f(X, Z))), f(Y, f(f(f(f(X, Z), f(X, Z)), X), f(f(f(X, Z), f(X, Z)), X))))), f(X, f(f(Y, f(f(f(f(X, Z), f(X, Z)), X), f(f(f(X, Z), f(X, Z)), X))), f(Y, f(f(f(f(X, Z), f(X, Z)), X), f(f(f(X, Z), f(X, Z)), X)))))), f(f(X, f(f(Y, f(f(X, Z), f(X, Z))), f(Y, f(f(X, Z), f(X, Z))))), f(f(X, f(f(Y, f(f(X, Z), f(X, Z))), f(Y, f(f(X, Z), f(X, Z))))), f(f(V, V), V)))))
+= { by lemma 17 }
+  f(f(X, X), f(f(f(X, f(f(Y, f(f(X, Z), f(X, Z))), f(Y, f(f(f(f(X, Z), f(X, Z)), X), f(f(f(X, Z), f(X, Z)), X))))), f(X, f(f(Y, f(f(f(f(X, Z), f(X, Z)), X), f(f(f(X, Z), f(X, Z)), X))), f(Y, f(f(f(f(X, Z), f(X, Z)), X), f(X, Z)))))), f(f(X, f(f(Y, f(f(X, Z), f(X, Z))), f(Y, f(f(X, Z), f(X, Z))))), f(f(X, f(f(Y, f(f(X, Z), f(X, Z))), f(Y, f(f(X, Z), f(X, Z))))), f(f(V, V), V)))))
+= { by lemma 17 }
+  f(f(X, X), f(f(f(X, f(f(Y, f(f(X, Z), f(X, Z))), f(Y, f(f(f(f(X, Z), f(X, Z)), X), f(f(f(X, Z), f(X, Z)), X))))), f(X, f(f(Y, f(f(f(f(X, Z), f(X, Z)), X), f(f(f(X, Z), f(X, Z)), X))), f(Y, f(f(X, Z), f(X, Z)))))), f(f(X, f(f(Y, f(f(X, Z), f(X, Z))), f(Y, f(f(X, Z), f(X, Z))))), f(f(X, f(f(Y, f(f(X, Z), f(X, Z))), f(Y, f(f(X, Z), f(X, Z))))), f(f(V, V), V)))))
+= { by lemma 17 }
+  f(f(X, X), f(f(f(X, f(f(Y, f(f(X, Z), f(X, Z))), f(Y, f(f(f(f(X, Z), f(X, Z)), X), f(f(f(X, Z), f(X, Z)), X))))), f(X, f(f(Y, f(f(f(f(X, Z), f(X, Z)), X), f(X, Z))), f(Y, f(f(X, Z), f(X, Z)))))), f(f(X, f(f(Y, f(f(X, Z), f(X, Z))), f(Y, f(f(X, Z), f(X, Z))))), f(f(X, f(f(Y, f(f(X, Z), f(X, Z))), f(Y, f(f(X, Z), f(X, Z))))), f(f(V, V), V)))))
+= { by lemma 17 }
+  f(f(X, X), f(f(f(X, f(f(Y, f(f(X, Z), f(X, Z))), f(Y, f(f(f(f(X, Z), f(X, Z)), X), f(f(f(X, Z), f(X, Z)), X))))), f(X, f(f(Y, f(f(X, Z), f(X, Z))), f(Y, f(f(X, Z), f(X, Z)))))), f(f(X, f(f(Y, f(f(X, Z), f(X, Z))), f(Y, f(f(X, Z), f(X, Z))))), f(f(X, f(f(Y, f(f(X, Z), f(X, Z))), f(Y, f(f(X, Z), f(X, Z))))), f(f(V, V), V)))))
+= { by lemma 17 }
+  f(f(X, X), f(f(f(X, f(f(Y, f(f(X, Z), f(X, Z))), f(Y, f(f(f(f(X, Z), f(X, Z)), X), f(X, Z))))), f(X, f(f(Y, f(f(X, Z), f(X, Z))), f(Y, f(f(X, Z), f(X, Z)))))), f(f(X, f(f(Y, f(f(X, Z), f(X, Z))), f(Y, f(f(X, Z), f(X, Z))))), f(f(X, f(f(Y, f(f(X, Z), f(X, Z))), f(Y, f(f(X, Z), f(X, Z))))), f(f(V, V), V)))))
+= { by lemma 17 }
+  f(f(X, X), f(f(f(X, f(f(Y, f(f(X, Z), f(X, Z))), f(Y, f(f(X, Z), f(X, Z))))), f(X, f(f(Y, f(f(X, Z), f(X, Z))), f(Y, f(f(X, Z), f(X, Z)))))), f(f(X, f(f(Y, f(f(X, Z), f(X, Z))), f(Y, f(f(X, Z), f(X, Z))))), f(f(X, f(f(Y, f(f(X, Z), f(X, Z))), f(Y, f(f(X, Z), f(X, Z))))), f(f(V, V), V)))))
+= { by lemma 13 R->L }
+  f(f(X, X), f(f(f(f(V, V), V), f(X, f(f(Y, f(f(X, Z), f(X, Z))), f(Y, f(f(X, Z), f(X, Z)))))), f(f(X, f(f(Y, f(f(X, Z), f(X, Z))), f(Y, f(f(X, Z), f(X, Z))))), f(f(X, f(f(Y, f(f(X, Z), f(X, Z))), f(Y, f(f(X, Z), f(X, Z))))), f(f(V, V), V)))))
+= { by lemma 16 }
+  f(f(X, X), f(X, f(f(Y, f(f(X, Z), f(X, Z))), f(Y, f(f(X, Z), f(X, Z))))))
+= { by axiom 5 (a1) }
+  X
+
+Lemma 22: f(f(X, X), f(Y, f(f(Z, X), f(Z, X)))) = X.
+Proof:
+  f(f(X, X), f(Y, f(f(Z, X), f(Z, X))))
+= { by lemma 15 R->L }
+  f(f(X, X), f(f(f(Y, f(f(Z, X), f(Z, X))), f(Y, f(f(Z, X), f(Z, X)))), f(f(W, W), W)))
+= { by lemma 14 R->L }
+  f(f(X, X), f(f(f(Y, f(f(Z, X), f(Z, X))), f(Y, f(f(Z, X), f(Z, X)))), f(f(X, f(f(Y, f(f(Z, X), f(Z, X))), f(Y, f(f(Z, X), f(Z, X))))), f(f(X, f(f(Y, f(f(Z, X), f(Z, X))), f(Y, f(f(Z, X), f(Z, X))))), f(f(V, V), V)))))
+= { by lemma 20 R->L }
+  f(f(X, X), f(f(f(X, f(f(Y, f(f(Z, X), f(Z, X))), f(Y, f(f(Z, X), f(Z, X))))), f(X, f(f(Y, f(f(Z, X), f(Z, X))), f(Y, f(f(Z, X), f(Z, X)))))), f(f(X, f(f(Y, f(f(Z, X), f(Z, X))), f(Y, f(f(Z, X), f(Z, X))))), f(f(X, f(f(Y, f(f(Z, X), f(Z, X))), f(Y, f(f(Z, X), f(Z, X))))), f(f(V, V), V)))))
+= { by lemma 13 R->L }
+  f(f(X, X), f(f(f(f(V, V), V), f(X, f(f(Y, f(f(Z, X), f(Z, X))), f(Y, f(f(Z, X), f(Z, X)))))), f(f(X, f(f(Y, f(f(Z, X), f(Z, X))), f(Y, f(f(Z, X), f(Z, X))))), f(f(X, f(f(Y, f(f(Z, X), f(Z, X))), f(Y, f(f(Z, X), f(Z, X))))), f(f(V, V), V)))))
+= { by lemma 16 }
+  f(f(X, X), f(X, f(f(Y, f(f(Z, X), f(Z, X))), f(Y, f(f(Z, X), f(Z, X))))))
+= { by axiom 5 (a1) }
+  X
+
+Lemma 23: f(f(f(W, W), W), f(X, f(Z, f(X, Y)))) = f(f(X, Y), f(X, f(Z, f(X, Y)))).
+Proof:
+  f(f(f(W, W), W), f(X, f(Z, f(X, Y))))
+= { by lemma 13 }
+  f(f(X, f(Z, f(X, Y))), f(X, f(Z, f(X, Y))))
+= { by axiom 5 (a1) R->L }
+  f(f(X, f(Z, f(X, Y))), f(f(f(X, X), f(X, Y)), f(Z, f(X, Y))))
+= { by axiom 5 (a1) R->L }
+  f(f(f(f(X, X), f(X, Y)), f(Z, f(X, Y))), f(f(f(X, X), f(X, Y)), f(Z, f(X, Y))))
+= { by lemma 18 }
+  f(f(X, Y), f(f(f(X, X), f(X, Y)), f(Z, f(X, Y))))
+= { by axiom 5 (a1) }
+  f(f(X, Y), f(X, f(Z, f(X, Y))))
+
+Lemma 24: f(f(X, f(f(Y, Z), f(Y, Z))), f(X, Y)) = f(f(X, Y), f(X, Y)).
+Proof:
+  f(f(X, f(f(Y, Z), f(Y, Z))), f(X, Y))
+= { by lemma 21 R->L }
+  f(f(X, f(f(Y, Z), f(Y, Z))), f(X, f(f(Y, Y), f(X, f(f(Y, Z), f(Y, Z))))))
+= { by lemma 23 R->L }
+  f(f(f(W, W), W), f(X, f(f(Y, Y), f(X, f(f(Y, Z), f(Y, Z))))))
+= { by lemma 21 }
+  f(f(f(W, W), W), f(X, Y))
+= { by lemma 13 }
+  f(f(X, Y), f(X, Y))
+
+Lemma 25: f(f(X, f(f(Z, Y), f(Z, Y))), f(X, Y)) = f(f(X, Y), f(X, Y)).
+Proof:
+  f(f(X, f(f(Z, Y), f(Z, Y))), f(X, Y))
+= { by lemma 22 R->L }
+  f(f(X, f(f(Z, Y), f(Z, Y))), f(X, f(f(Y, Y), f(X, f(f(Z, Y), f(Z, Y))))))
+= { by lemma 23 R->L }
+  f(f(f(W, W), W), f(X, f(f(Y, Y), f(X, f(f(Z, Y), f(Z, Y))))))
+= { by lemma 22 }
+  f(f(f(W, W), W), f(X, Y))
+= { by lemma 13 }
+  f(f(X, Y), f(X, Y))
+
+Lemma 26: f(f(X, X), f(f(Y, f(X, X)), f(Y, f(X, X)))) = f(Y, f(X, X)).
+Proof:
+  f(f(X, X), f(f(Y, f(X, X)), f(Y, f(X, X))))
+= { by axiom 1 (a0) R->L }
+  f(f(f(Y, f(X, X)), f(Y, f(X, X))), f(X, X))
+= { by lemma 9 R->L }
+  f(f(f(Y, f(X, X)), f(Y, f(X, X))), f(X, f(Y, f(X, X))))
+= { by lemma 10 }
+  f(Y, f(X, X))
+
+Goal 1 (g): f(sk_x, f(f(sk_y, sk_z), f(sk_y, sk_z))) = f(sk_y, f(f(sk_x, sk_z), f(sk_x, sk_z))).
+Proof:
+  f(sk_x, f(f(sk_y, sk_z), f(sk_y, sk_z)))
+= { by lemma 26 R->L }
+  f(f(f(sk_y, sk_z), f(sk_y, sk_z)), f(f(sk_x, f(f(sk_y, sk_z), f(sk_y, sk_z))), f(sk_x, f(f(sk_y, sk_z), f(sk_y, sk_z)))))
+= { by axiom 1 (a0) }
+  f(f(f(sk_y, sk_z), f(sk_y, sk_z)), f(f(sk_x, f(f(sk_y, sk_z), f(sk_y, sk_z))), f(f(f(sk_y, sk_z), f(sk_y, sk_z)), sk_x)))
+= { by axiom 1 (a0) }
+  f(f(f(sk_y, sk_z), f(sk_y, sk_z)), f(f(f(f(sk_y, sk_z), f(sk_y, sk_z)), sk_x), f(f(f(sk_y, sk_z), f(sk_y, sk_z)), sk_x)))
+= { by lemma 24 R->L }
+  f(f(f(sk_y, sk_z), f(sk_y, sk_z)), f(f(f(f(sk_y, sk_z), f(sk_y, sk_z)), f(f(sk_x, sk_z), f(sk_x, sk_z))), f(f(f(sk_y, sk_z), f(sk_y, sk_z)), sk_x)))
+= { by axiom 1 (a0) R->L }
+  f(f(f(sk_y, sk_z), f(sk_y, sk_z)), f(f(f(f(sk_y, sk_z), f(sk_y, sk_z)), f(f(sk_x, sk_z), f(sk_x, sk_z))), f(sk_x, f(f(sk_y, sk_z), f(sk_y, sk_z)))))
+= { by axiom 1 (a0) }
+  f(f(f(sk_y, sk_z), f(sk_y, sk_z)), f(f(sk_x, f(f(sk_y, sk_z), f(sk_y, sk_z))), f(f(f(sk_y, sk_z), f(sk_y, sk_z)), f(f(sk_x, sk_z), f(sk_x, sk_z)))))
+= { by lemma 25 R->L }
+  f(f(f(sk_y, sk_z), f(sk_y, sk_z)), f(f(sk_x, f(f(sk_y, sk_z), f(sk_y, sk_z))), f(f(f(sk_y, sk_z), f(sk_y, sk_z)), f(f(sk_x, f(f(sk_y, sk_z), f(sk_y, sk_z))), f(sk_x, sk_z)))))
+= { by axiom 1 (a0) R->L }
+  f(f(f(sk_y, sk_z), f(sk_y, sk_z)), f(f(sk_x, f(f(sk_y, sk_z), f(sk_y, sk_z))), f(f(f(sk_y, sk_z), f(sk_y, sk_z)), f(f(sk_x, sk_z), f(sk_x, f(f(sk_y, sk_z), f(sk_y, sk_z)))))))
+= { by axiom 1 (a0) }
+  f(f(f(sk_y, sk_z), f(sk_y, sk_z)), f(f(sk_x, f(f(sk_y, sk_z), f(sk_y, sk_z))), f(f(f(sk_y, sk_z), f(sk_y, sk_z)), f(f(sk_x, sk_z), f(f(f(sk_y, sk_z), f(sk_y, sk_z)), sk_x)))))
+= { by axiom 1 (a0) }
+  f(f(f(sk_y, sk_z), f(sk_y, sk_z)), f(f(f(f(sk_y, sk_z), f(sk_y, sk_z)), sk_x), f(f(f(sk_y, sk_z), f(sk_y, sk_z)), f(f(sk_x, sk_z), f(f(f(sk_y, sk_z), f(sk_y, sk_z)), sk_x)))))
+= { by lemma 23 R->L }
+  f(f(f(sk_y, sk_z), f(sk_y, sk_z)), f(f(f(X, X), X), f(f(f(sk_y, sk_z), f(sk_y, sk_z)), f(f(sk_x, sk_z), f(f(f(sk_y, sk_z), f(sk_y, sk_z)), sk_x)))))
+= { by axiom 1 (a0) R->L }
+  f(f(f(sk_y, sk_z), f(sk_y, sk_z)), f(f(f(X, X), X), f(f(f(sk_y, sk_z), f(sk_y, sk_z)), f(f(sk_x, sk_z), f(sk_x, f(f(sk_y, sk_z), f(sk_y, sk_z)))))))
+= { by lemma 19 }
+  f(f(f(sk_y, sk_z), f(sk_y, sk_z)), f(f(sk_x, sk_z), f(sk_x, f(f(sk_y, sk_z), f(sk_y, sk_z)))))
+= { by axiom 1 (a0) }
+  f(f(f(sk_y, sk_z), f(sk_y, sk_z)), f(f(sk_x, f(f(sk_y, sk_z), f(sk_y, sk_z))), f(sk_x, sk_z)))
+= { by lemma 25 }
+  f(f(f(sk_y, sk_z), f(sk_y, sk_z)), f(f(sk_x, sk_z), f(sk_x, sk_z)))
+= { by axiom 1 (a0) }
+  f(f(f(sk_x, sk_z), f(sk_x, sk_z)), f(f(sk_y, sk_z), f(sk_y, sk_z)))
+= { by lemma 25 R->L }
+  f(f(f(sk_x, sk_z), f(sk_x, sk_z)), f(f(sk_y, f(f(sk_x, sk_z), f(sk_x, sk_z))), f(sk_y, sk_z)))
+= { by axiom 1 (a0) R->L }
+  f(f(f(sk_x, sk_z), f(sk_x, sk_z)), f(f(sk_y, sk_z), f(sk_y, f(f(sk_x, sk_z), f(sk_x, sk_z)))))
+= { by lemma 19 R->L }
+  f(f(f(sk_x, sk_z), f(sk_x, sk_z)), f(f(f(Y, Y), Y), f(f(f(sk_x, sk_z), f(sk_x, sk_z)), f(f(sk_y, sk_z), f(sk_y, f(f(sk_x, sk_z), f(sk_x, sk_z)))))))
+= { by lemma 13 }
+  f(f(f(sk_x, sk_z), f(sk_x, sk_z)), f(f(f(f(sk_x, sk_z), f(sk_x, sk_z)), f(f(sk_y, sk_z), f(sk_y, f(f(sk_x, sk_z), f(sk_x, sk_z))))), f(f(f(sk_x, sk_z), f(sk_x, sk_z)), f(f(sk_y, sk_z), f(sk_y, f(f(sk_x, sk_z), f(sk_x, sk_z)))))))
+= { by lemma 9 R->L }
+  f(f(f(sk_x, sk_z), f(sk_x, sk_z)), f(f(f(f(sk_x, sk_z), f(sk_x, sk_z)), f(f(sk_y, sk_z), f(sk_y, f(f(sk_x, sk_z), f(sk_x, sk_z))))), f(f(f(sk_x, sk_z), f(sk_y, f(f(sk_x, sk_z), f(sk_x, sk_z)))), f(f(sk_y, sk_z), f(sk_y, f(f(sk_x, sk_z), f(sk_x, sk_z)))))))
+= { by lemma 9 R->L }
+  f(f(f(sk_x, sk_z), f(sk_x, sk_z)), f(f(f(f(sk_x, sk_z), f(sk_y, f(f(sk_x, sk_z), f(sk_x, sk_z)))), f(f(sk_y, sk_z), f(sk_y, f(f(sk_x, sk_z), f(sk_x, sk_z))))), f(f(f(sk_x, sk_z), f(sk_y, f(f(sk_x, sk_z), f(sk_x, sk_z)))), f(f(sk_y, sk_z), f(sk_y, f(f(sk_x, sk_z), f(sk_x, sk_z)))))))
+= { by lemma 18 }
+  f(f(f(sk_x, sk_z), f(sk_x, sk_z)), f(f(sk_y, f(f(sk_x, sk_z), f(sk_x, sk_z))), f(f(f(sk_x, sk_z), f(sk_y, f(f(sk_x, sk_z), f(sk_x, sk_z)))), f(f(sk_y, sk_z), f(sk_y, f(f(sk_x, sk_z), f(sk_x, sk_z)))))))
+= { by lemma 9 }
+  f(f(f(sk_x, sk_z), f(sk_x, sk_z)), f(f(sk_y, f(f(sk_x, sk_z), f(sk_x, sk_z))), f(f(f(sk_x, sk_z), f(sk_x, sk_z)), f(f(sk_y, sk_z), f(sk_y, f(f(sk_x, sk_z), f(sk_x, sk_z)))))))
+= { by axiom 1 (a0) }
+  f(f(f(sk_x, sk_z), f(sk_x, sk_z)), f(f(sk_y, f(f(sk_x, sk_z), f(sk_x, sk_z))), f(f(f(sk_x, sk_z), f(sk_x, sk_z)), f(f(sk_y, f(f(sk_x, sk_z), f(sk_x, sk_z))), f(sk_y, sk_z)))))
+= { by lemma 25 }
+  f(f(f(sk_x, sk_z), f(sk_x, sk_z)), f(f(sk_y, f(f(sk_x, sk_z), f(sk_x, sk_z))), f(f(f(sk_x, sk_z), f(sk_x, sk_z)), f(f(sk_y, sk_z), f(sk_y, sk_z)))))
+= { by axiom 1 (a0) R->L }
+  f(f(f(sk_x, sk_z), f(sk_x, sk_z)), f(f(f(f(sk_x, sk_z), f(sk_x, sk_z)), f(f(sk_y, sk_z), f(sk_y, sk_z))), f(sk_y, f(f(sk_x, sk_z), f(sk_x, sk_z)))))
+= { by axiom 1 (a0) }
+  f(f(f(sk_x, sk_z), f(sk_x, sk_z)), f(f(f(f(sk_x, sk_z), f(sk_x, sk_z)), f(f(sk_y, sk_z), f(sk_y, sk_z))), f(f(f(sk_x, sk_z), f(sk_x, sk_z)), sk_y)))
+= { by lemma 24 }
+  f(f(f(sk_x, sk_z), f(sk_x, sk_z)), f(f(f(f(sk_x, sk_z), f(sk_x, sk_z)), sk_y), f(f(f(sk_x, sk_z), f(sk_x, sk_z)), sk_y)))
+= { by axiom 1 (a0) R->L }
+  f(f(f(sk_x, sk_z), f(sk_x, sk_z)), f(f(sk_y, f(f(sk_x, sk_z), f(sk_x, sk_z))), f(f(f(sk_x, sk_z), f(sk_x, sk_z)), sk_y)))
+= { by axiom 1 (a0) R->L }
+  f(f(f(sk_x, sk_z), f(sk_x, sk_z)), f(f(sk_y, f(f(sk_x, sk_z), f(sk_x, sk_z))), f(sk_y, f(f(sk_x, sk_z), f(sk_x, sk_z)))))
+= { by lemma 26 }
+  f(sk_y, f(f(sk_x, sk_z), f(sk_x, sk_z)))
+
+RESULT: Unsatisfiable (the axioms are contradictory).

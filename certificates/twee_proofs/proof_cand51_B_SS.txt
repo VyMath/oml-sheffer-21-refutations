@@ -1,0 +1,55 @@
+The conjecture is true! Here is a proof.
+
+Axiom 1 (a0): f(f(X, Y), f(f(f(f(X, Y), Y), f(Z, Y)), f(f(Y, Y), W))) = Y.
+
+Lemma 2: f(f(X, Y), f(f(f(f(X, Y), Y), f(Z, Y)), Y)) = Y.
+Proof:
+  f(f(X, Y), f(f(f(f(X, Y), Y), f(Z, Y)), Y))
+= { by axiom 1 (a0) R->L }
+  f(f(X, Y), f(f(f(f(X, Y), Y), f(Z, Y)), f(f(Y, Y), f(f(f(f(Y, Y), Y), f(W, Y)), f(f(Y, Y), V)))))
+= { by axiom 1 (a0) }
+  Y
+
+Lemma 3: f(f(X, Y), f(Y, Y)) = Y.
+Proof:
+  f(f(X, Y), f(Y, Y))
+= { by lemma 2 R->L }
+  f(f(X, Y), f(f(f(f(X, Y), Y), f(f(f(f(f(X, Y), Y), Y), f(Z, Y)), Y)), Y))
+= { by lemma 2 }
+  Y
+
+Lemma 4: f(f(X, Y), f(Y, f(f(Y, Y), Z))) = Y.
+Proof:
+  f(f(X, Y), f(Y, f(f(Y, Y), Z)))
+= { by lemma 2 R->L }
+  f(f(X, Y), f(f(f(f(X, Y), Y), f(f(f(f(f(X, Y), Y), Y), f(W, Y)), Y)), f(f(Y, Y), Z)))
+= { by axiom 1 (a0) }
+  Y
+
+Lemma 5: f(f(X, f(Y, Y)), f(f(Y, Y), f(Y, Z))) = f(Y, Y).
+Proof:
+  f(f(X, f(Y, Y)), f(f(Y, Y), f(Y, Z)))
+= { by lemma 3 R->L }
+  f(f(X, f(Y, Y)), f(f(Y, Y), f(f(f(Y, Y), f(Y, Y)), Z)))
+= { by lemma 4 }
+  f(Y, Y)
+
+Goal 1 (g): f(f(sk_x, sk_x), f(sk_x, sk_y)) = sk_x.
+Proof:
+  f(f(sk_x, sk_x), f(sk_x, sk_y))
+= { by lemma 2 R->L }
+  f(f(sk_x, f(f(sk_x, sk_x), f(sk_x, sk_y))), f(f(f(f(sk_x, f(f(sk_x, sk_x), f(sk_x, sk_y))), f(f(sk_x, sk_x), f(sk_x, sk_y))), f(f(X, f(sk_x, sk_x)), f(f(sk_x, sk_x), f(sk_x, sk_y)))), f(f(sk_x, sk_x), f(sk_x, sk_y))))
+= { by lemma 5 }
+  f(f(sk_x, f(f(sk_x, sk_x), f(sk_x, sk_y))), f(f(f(f(sk_x, f(f(sk_x, sk_x), f(sk_x, sk_y))), f(f(sk_x, sk_x), f(sk_x, sk_y))), f(sk_x, sk_x)), f(f(sk_x, sk_x), f(sk_x, sk_y))))
+= { by lemma 5 }
+  f(f(sk_x, f(f(sk_x, sk_x), f(sk_x, sk_y))), f(sk_x, sk_x))
+= { by lemma 3 R->L }
+  f(f(sk_x, f(f(sk_x, sk_x), f(f(f(sk_x, sk_x), f(sk_x, sk_x)), sk_y))), f(sk_x, sk_x))
+= { by lemma 3 R->L }
+  f(f(f(f(Y, sk_x), f(sk_x, sk_x)), f(f(sk_x, sk_x), f(f(f(sk_x, sk_x), f(sk_x, sk_x)), sk_y))), f(sk_x, sk_x))
+= { by lemma 4 }
+  f(f(sk_x, sk_x), f(sk_x, sk_x))
+= { by lemma 3 }
+  sk_x
+
+RESULT: Unsatisfiable (the axioms are contradictory).

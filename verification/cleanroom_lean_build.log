@@ -1,0 +1,41 @@
+# Clean-room Lean 4 Verification Log: OMLSheffer21
+Date (UTC): 2026-12-29T17:21:07Z
+Lean version: Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Lake version: Lake version 5.0.0-src+6be762c (Lean version 4.37.1)
+Source SHA256: 19cba9cdd61e150034e1e1671eb0a5c3644010a6b29dc9117be973b6dc02ef4e  MathProof/OMLSheffer21.lean
+
+## Forbidden-token scan (code lines outside comments)
+18:   each verified in O(1) by ring arithmetic without `native_decide` or brute force.
+157:/-- Candidate `#1` is NOT a single axiom for orthomodular lattices. -/
+178:/-- Candidate `#2` is NOT a single axiom for orthomodular lattices. -/
+219:/-- Candidate `#4` is NOT a single axiom for orthomodular lattices. -/
+
+## Fresh lake build (0 precompiled MathProof .olean)
+⚠ [2433/2434] Built MathProof.OMLSheffer21 (1.8s)
+warning: MathProof/OMLSheffer21.lean: imports `Mathlib.Data.ZMod.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathProof/OMLSheffer21.lean: imports `Mathlib.Order.WellFounded` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathProof/OMLSheffer21.lean: imports `Mathlib.Logic.Relation` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathProof/OMLSheffer21.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2434/2434] Ran MathProof.OMLSheffer21:irArts
+warning: MathProof/OMLSheffer21.lean: imports `Mathlib.Data.ZMod.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathProof/OMLSheffer21.lean: imports `Mathlib.Order.WellFounded` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathProof/OMLSheffer21.lean: imports `Mathlib.Logic.Relation` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MathProof/OMLSheffer21.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (2434 jobs).
+
+## Axiom audit (#print axioms)
+OMLSheffer21.cand1_not_single_axiom : ∃ α M, M.Cand1 ∧ ¬M.IsOML
+OMLSheffer21.cand2_not_single_axiom : ∃ α M, M.Cand2 ∧ ¬M.IsOML
+OMLSheffer21.cand4_not_single_axiom : ∃ α M, M.Cand4 ∧ ¬M.IsOML
+@OMLSheffer21.OMWAL.eq1_no_three_cycle : ∀ {α : Type u_1} (W : OMLSheffer21.OMWAL α),
+  W.EQ1 → ∀ {a b c : α}, W.lt a b → W.lt b c → ¬W.lt c a
+@OMLSheffer21.OMWAL.wellFounded_eq1_trans : ∀ {α : Type u_1} (W : OMLSheffer21.OMWAL α),
+  WellFounded W.lt → W.EQ1 → ∀ (a b c : α), W.le a b → W.le b c → W.le a c
+@OMLSheffer21.OMWAL.acyclic_finite_eq1_trans_and_isOML : ∀ {α : Type u_1} (W : OMLSheffer21.OMWAL α) [Finite α],
+  (∀ (x : α), ¬Relation.TransGen W.lt x x) → W.EQ1 → (∀ (a b c : α), W.le a b → W.le b c → W.le a c) ∧ W.IsOML
+'OMLSheffer21.cand1_not_single_axiom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMLSheffer21.cand2_not_single_axiom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMLSheffer21.cand4_not_single_axiom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMLSheffer21.OMWAL.eq1_no_three_cycle' depends on axioms: [propext]
+'OMLSheffer21.OMWAL.wellFounded_eq1_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMLSheffer21.OMWAL.acyclic_finite_eq1_trans_and_isOML' depends on axioms: [propext, Classical.choice, Quot.sound]

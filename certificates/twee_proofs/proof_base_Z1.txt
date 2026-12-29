@@ -1,0 +1,22 @@
+The conjecture is true! Here is a proof.
+
+Axiom 1 (a0): f(X, Y) = f(Y, X).
+Axiom 2 (a5): f(one, one) = zero.
+Axiom 3 (a4): f(X, f(X, X)) = one.
+Axiom 4 (a1): f(f(X, X), f(X, Y)) = X.
+
+Goal 1 (g): f(zero, sk_x) = one.
+Proof:
+  f(zero, sk_x)
+= { by axiom 2 (a5) R->L }
+  f(f(one, one), sk_x)
+= { by axiom 4 (a1) R->L }
+  f(f(one, one), f(f(sk_x, sk_x), f(sk_x, f(sk_x, sk_x))))
+= { by axiom 3 (a4) }
+  f(f(one, one), f(f(sk_x, sk_x), one))
+= { by axiom 1 (a0) }
+  f(f(one, one), f(one, f(sk_x, sk_x)))
+= { by axiom 4 (a1) }
+  one
+
+RESULT: Unsatisfiable (the axioms are contradictory).

@@ -1,0 +1,21 @@
+The conjecture is true! Here is a proof.
+
+Axiom 1 (a0): f(f(X, Y), f(f(f(f(X, Y), Y), f(Z, Y)), f(f(Y, Y), W))) = Y.
+
+Lemma 2: f(f(X, Y), f(f(f(f(X, Y), Y), f(Z, Y)), Y)) = Y.
+Proof:
+  f(f(X, Y), f(f(f(f(X, Y), Y), f(Z, Y)), Y))
+= { by axiom 1 (a0) R->L }
+  f(f(X, Y), f(f(f(f(X, Y), Y), f(Z, Y)), f(f(Y, Y), f(f(f(f(Y, Y), Y), f(W, Y)), f(f(Y, Y), V)))))
+= { by axiom 1 (a0) }
+  Y
+
+Goal 1 (g): f(f(sk_x, sk_x), f(sk_x, sk_x)) = sk_x.
+Proof:
+  f(f(sk_x, sk_x), f(sk_x, sk_x))
+= { by lemma 2 R->L }
+  f(f(sk_x, sk_x), f(f(f(f(sk_x, sk_x), sk_x), f(f(f(f(f(sk_x, sk_x), sk_x), sk_x), f(X, sk_x)), sk_x)), sk_x))
+= { by lemma 2 }
+  sk_x
+
+RESULT: Unsatisfiable (the axioms are contradictory).

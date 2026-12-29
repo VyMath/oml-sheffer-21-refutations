@@ -1,0 +1,20 @@
+The conjecture is true! Here is a proof.
+
+Axiom 1 (a0): f(X, Y) = f(Y, X).
+Axiom 2 (a4): f(X, f(X, X)) = one.
+Axiom 3 (a2): f(f(X, X), f(X, X)) = X.
+Axiom 4 (a1): f(f(X, X), f(X, Y)) = X.
+
+Goal 1 (g): f(one, sk_x) = f(sk_x, sk_x).
+Proof:
+  f(one, sk_x)
+= { by axiom 3 (a2) R->L }
+  f(one, f(f(sk_x, sk_x), f(sk_x, sk_x)))
+= { by axiom 1 (a0) R->L }
+  f(f(f(sk_x, sk_x), f(sk_x, sk_x)), one)
+= { by axiom 2 (a4) R->L }
+  f(f(f(sk_x, sk_x), f(sk_x, sk_x)), f(f(sk_x, sk_x), f(f(sk_x, sk_x), f(sk_x, sk_x))))
+= { by axiom 4 (a1) }
+  f(sk_x, sk_x)
+
+RESULT: Unsatisfiable (the axioms are contradictory).

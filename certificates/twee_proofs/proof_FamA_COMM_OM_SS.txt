@@ -1,0 +1,50 @@
+The conjecture is true! Here is a proof.
+
+Axiom 1 (a1): f(X, Y) = f(Y, X).
+Axiom 2 (a3): f(f(X, X), f(X, X)) = X.
+Axiom 3 (a2): f(f(X, X), f(X, Y)) = X.
+Axiom 4 (a0): f(f(f(X, f(X, Y)), X), f(Y, f(Y, f(f(Z, X), f(W, X))))) = Y.
+
+Lemma 5: f(f(X, X), f(Y, X)) = X.
+Proof:
+  f(f(X, X), f(Y, X))
+= { by axiom 1 (a1) R->L }
+  f(f(X, X), f(X, Y))
+= { by axiom 3 (a2) }
+  X
+
+Lemma 6: f(f(X, Y), f(X, X)) = X.
+Proof:
+  f(f(X, Y), f(X, X))
+= { by axiom 1 (a1) R->L }
+  f(f(X, X), f(X, Y))
+= { by axiom 1 (a1) }
+  f(f(X, X), f(Y, X))
+= { by lemma 5 }
+  X
+
+Goal 1 (g): f(sk_x, f(sk_x, f(sk_x, sk_y))) = f(sk_x, sk_y).
+Proof:
+  f(sk_x, f(sk_x, f(sk_x, sk_y)))
+= { by axiom 1 (a1) }
+  f(f(sk_x, f(sk_x, sk_y)), sk_x)
+= { by lemma 5 R->L }
+  f(f(sk_x, f(sk_x, sk_y)), f(f(sk_x, sk_x), f(f(sk_x, sk_x), sk_x)))
+= { by lemma 6 R->L }
+  f(f(sk_x, f(sk_x, sk_y)), f(f(sk_x, sk_x), f(f(sk_x, sk_x), f(f(sk_x, sk_y), f(sk_x, sk_x)))))
+= { by axiom 1 (a1) }
+  f(f(f(sk_x, sk_y), sk_x), f(f(sk_x, sk_x), f(f(sk_x, sk_x), f(f(sk_x, sk_y), f(sk_x, sk_x)))))
+= { by lemma 6 R->L }
+  f(f(f(sk_x, sk_y), f(f(sk_x, sk_y), f(sk_x, sk_x))), f(f(sk_x, sk_x), f(f(sk_x, sk_x), f(f(sk_x, sk_y), f(sk_x, sk_x)))))
+= { by axiom 1 (a1) R->L }
+  f(f(f(sk_x, sk_y), f(f(sk_x, sk_y), f(sk_x, sk_x))), f(f(sk_x, sk_x), f(f(sk_x, sk_x), f(f(sk_x, sk_x), f(sk_x, sk_y)))))
+= { by axiom 1 (a1) R->L }
+  f(f(f(sk_x, sk_x), f(f(sk_x, sk_x), f(f(sk_x, sk_x), f(sk_x, sk_y)))), f(f(sk_x, sk_y), f(f(sk_x, sk_y), f(sk_x, sk_x))))
+= { by axiom 2 (a3) R->L }
+  f(f(f(sk_x, sk_x), f(f(sk_x, sk_x), f(f(sk_x, sk_x), f(sk_x, sk_y)))), f(f(sk_x, sk_y), f(f(sk_x, sk_y), f(f(f(sk_x, sk_x), f(sk_x, sk_x)), f(f(sk_x, sk_x), f(sk_x, sk_x))))))
+= { by axiom 1 (a1) R->L }
+  f(f(f(f(sk_x, sk_x), f(f(sk_x, sk_x), f(sk_x, sk_y))), f(sk_x, sk_x)), f(f(sk_x, sk_y), f(f(sk_x, sk_y), f(f(f(sk_x, sk_x), f(sk_x, sk_x)), f(f(sk_x, sk_x), f(sk_x, sk_x))))))
+= { by axiom 4 (a0) }
+  f(sk_x, sk_y)
+
+RESULT: Unsatisfiable (the axioms are contradictory).

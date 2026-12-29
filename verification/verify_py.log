@@ -1,0 +1,10 @@
+=== 1. EXHAUSTIVE COUNTERMODEL VERIFICATION (CANDIDATES #1, #2, #4) ===
+  [PASS] Cand #1: Z_139, f(x,y) = 81*x + 111*y (mod 139) | coeffs={'v0': 0, 'v2': 1, 'v1': 0} | B_SS fails at (1,0)
+  [PASS] Cand #1 exhaustively checked on all 2,685,619 triples of Z_139.
+  [PASS] Cand #2: Z_13, f(x,y) = 8*x + 1*y (mod 13) | coeffs={'v0': 0, 'v2': 1, 'v1': 0} | B_SS fails at (1,0)
+  [PASS] Cand #4 exhaustively checked on all 512 triples of F_8 (non-OML).
+
+=== 2. ARCHIVED TWEE PROOF LOG CHECK ===
+  [PASS] All 23 archived Twee equational proof logs present and marked Unsatisfiable.
+
+ALL COUNTERMODEL & ARCHIVE CHECKS PASSED!
