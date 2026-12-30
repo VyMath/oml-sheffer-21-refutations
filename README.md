@@ -1,5 +1,7 @@
 # Refutation of Three 3-Variable Length-21 Sheffer-Stroke Candidates for Orthomodular Lattices
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25777425.svg)](https://doi.org/10.5281/zenodo.25777425)
+
 This archive provides **Lean 4 kernel-verified refutations** of **3 of the 4** open 3-variable, length-21 Sheffer-stroke single-axiom candidates (`#1`, `#2`, and `#4` in `58-survivors`) left open by McCune, Padmanabhan, Rose, and Veroff (*Algebra Universalis* 52(4), 2005), together with a Lean 4 formal proof of **Acyclic Finite OMWAL Completeness** (showing that any finite orthomodular-weak-associative algebra satisfying `EQ1` whose induced relation `<` is acyclic — or any algebra where `<` is well-founded — is an orthomodular lattice).
 
 ## Summary of Formally Verified Results (`lean/MathProof/OMLSheffer21.lean`, 517 lines)
