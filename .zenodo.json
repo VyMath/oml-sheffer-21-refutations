@@ -1,0 +1,21 @@
+{
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "title": "Refutation of Three Open 3-Variable Length-21 Sheffer-Stroke Single-Axiom Candidates for Orthomodular Lattices and Lean 4 Verification of Acyclic Finite OMWAL Completeness",
+  "creators": [
+    {
+      "name": "Wang, Haotian"
+    }
+  ],
+  "description": "Pure-kernel Lean 4 formal proofs (517 lines, zero sorry, standard axioms only) refuting 3 of the 4 open 3-variable length-21 Sheffer-stroke single-axiom candidates (#1 on Z_139, #2 on Z_13, #4 on F_8) left open by McCune, Padmanabhan, Rose, and Veroff (Algebra Universalis 52(4), 2005), together with a Lean 4 proof of well-founded / acyclic finite OMWAL completeness, an exhaustive Python countermodel verifier, and 23 archived Twee 2.6.1 equational logs. Candidate #3 and the 54 four-variable survivors remain open.",
+  "keywords": [
+    "orthomodular lattices",
+    "Sheffer stroke",
+    "single axioms",
+    "finite countermodels",
+    "Lean 4",
+    "formal verification"
+  ],
+  "notes": "Initial GitHub public disclosure (v1.0.0): 2026-12-29T17:21:49Z under Vvynot/oml-sheffer-21-refutations (transferred to VyMath/oml-sheffer-21-refutations on 2026-12-30 with permanent GitHub redirects preserved). AI systems assisted with search, countermodel discovery, Lean 4 formalization, scripting, and auditing under human direction; see AUTHORS.md for full disclosure."
+}

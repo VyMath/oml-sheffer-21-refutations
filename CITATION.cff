@@ -5,9 +5,9 @@ title: "Refutation of Three Open 3-Variable Length-21 Sheffer-Stroke Single-Axio
 authors:
   - family-names: Wang
     given-names: Haotian
-repository-code: "https://github.com/Vvynot/oml-sheffer-21-refutations"
-version: 1.0.0
-date-released: 2026-12-29
+repository-code: "https://github.com/VyMath/oml-sheffer-21-refutations"
+version: 1.0.1
+date-released: 2026-12-30
 license: MIT
 keywords:
   - orthomodular lattices

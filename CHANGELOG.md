@@ -1,7 +1,12 @@
 # Changelog
 
-All notable releases and verification milestones for `Vvynot/oml-sheffer-21-refutations`.
+All notable releases and verification milestones for `VyMath/oml-sheffer-21-refutations` (originally published under `Vvynot/oml-sheffer-21-refutations`).
 Git commit timestamps, GitHub publication timestamps, RFC 3161 timestamps, and third-party archive records are maintained separately and never backdated.
+
+## [1.0.1] - 2026-12-30
+- Transferred repository from `Vvynot/oml-sheffer-21-refutations` to `VyMath/oml-sheffer-21-refutations` (GitHub permanently redirects the original URL; full commit and `v1.0.0` release history preserved unchanged).
+- Added `.zenodo.json` (`upload_type: "software"`, MIT license, full provenance and AI-role disclosure) and updated `CITATION.cff` / `REPRODUCIBILITY.md` to canonical `VyMath` URLs for permanent Zenodo DOI archival.
+- Regenerated `SHA256SUMS`. No changes to Lean 4 proofs (`OMLSheffer21.lean`) or verification scripts.
 
 ## [1.0.0] - 2026-12-29
 - Initial public release containing:

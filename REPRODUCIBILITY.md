@@ -3,7 +3,7 @@
 ## 1. Clean-Room Lean 4 Verification
 Requires `elan` / Lean 4 (`lean-toolchain` pins `leanprover/lean4:v4.37.1`):
 ```bash
-git clone https://github.com/Vvynot/oml-sheffer-21-refutations.git
+git clone https://github.com/VyMath/oml-sheffer-21-refutations.git
 cd oml-sheffer-21-refutations/lean
 lake exe cache get
 lake build MathProof.OMLSheffer21
