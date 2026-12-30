@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OMLSheffer21.cand1_not_single_axiom",
+    "OMLSheffer21.cand2_not_single_axiom",
+    "OMLSheffer21.cand4_not_single_axiom",
+    "OMLSheffer21.OMWAL.eq1_no_three_cycle",
+    "OMLSheffer21.OMWAL.wellFounded_eq1_trans",
+    "OMLSheffer21.OMWAL.acyclic_finite_eq1_trans_and_isOML"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

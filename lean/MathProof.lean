@@ -1,1 +1,3 @@
-import MathProof.OMLSheffer21
+module
+
+public import MathProof.OMLSheffer21

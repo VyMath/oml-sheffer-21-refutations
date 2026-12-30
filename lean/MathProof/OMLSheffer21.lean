@@ -1,7 +1,12 @@
+module
+
+public import Mathlib.Order.WellFounded
+public import Mathlib.Logic.Relation
+public import Mathlib.Basic.Finite.Defs
 import Mathlib.Data.ZMod.Basic
-import Mathlib.Order.WellFounded
-import Mathlib.Logic.Relation
 import Mathlib.Tactic.Ring
+
+public section
 
 /-!
 # Length-21 Three-Variable Sheffer-Stroke OML Axioms and Acyclic Finite OMWAL Completeness
@@ -36,60 +41,60 @@ namespace ShefferMagma
 variable {α : Type*}
 
 /-- Derived unary orthocomplementation `x' := x | x`. -/
-def compl (M : ShefferMagma α) (x : α) : α := M.op x x
+@[expose] def compl (M : ShefferMagma α) (x : α) : α := M.op x x
 
 /-- Derived meet `x ∧ y := (x | y)'`. -/
-def meet (M : ShefferMagma α) (x y : α) : α := M.compl (M.op x y)
+@[expose] def meet (M : ShefferMagma α) (x y : α) : α := M.compl (M.op x y)
 
 /-- Derived join `x ∨ y := x' | y'`. -/
-def join (M : ShefferMagma α) (x y : α) : α := M.op (M.compl x) (M.compl y)
+@[expose] def join (M : ShefferMagma α) (x y : α) : α := M.op (M.compl x) (M.compl y)
 
 /-- Derived order relation `x ≤ y ↔ x ∧ y = x`. -/
-def le (M : ShefferMagma α) (x y : α) : Prop := M.meet x y = x
+@[expose] def le (M : ShefferMagma α) (x y : α) : Prop := M.meet x y = x
 
 /-- Strict order relation `x < y ↔ x ≤ y ∧ x ≠ y`. -/
-def lt (M : ShefferMagma α) (x y : α) : Prop := M.le x y ∧ x ≠ y
+@[expose] def lt (M : ShefferMagma α) (x y : α) : Prop := M.le x y ∧ x ≠ y
 
 /-- Axiom `A_SS` (`\hat{A}`): `x | ((y | z) | (y | z)) = y | ((x | z) | (x | z))`. -/
-def A_SS (M : ShefferMagma α) : Prop :=
+@[expose] def A_SS (M : ShefferMagma α) : Prop :=
   ∀ x y z : α, M.op x (M.op (M.op y z) (M.op y z)) = M.op y (M.op (M.op x z) (M.op x z))
 
 /-- Axiom `B_SS` (`\hat{B}`): `(x | x) | (x | y) = x`. -/
-def B_SS (M : ShefferMagma α) : Prop :=
+@[expose] def B_SS (M : ShefferMagma α) : Prop :=
   ∀ x y : α, M.op (M.op x x) (M.op x y) = x
 
 /-- Axiom `OM_SS` (`\hat{OM}`): `x | (x | (x | y)) = x | y`. -/
-def OM_SS (M : ShefferMagma α) : Prop :=
+@[expose] def OM_SS (M : ShefferMagma α) : Prop :=
   ∀ x y : α, M.op x (M.op x (M.op x y)) = M.op x y
 
 /-- Standard 3-basis for Sheffer-stroke orthomodular lattices (MPRV 2005). -/
-def IsOML (M : ShefferMagma α) : Prop :=
+@[expose] def IsOML (M : ShefferMagma α) : Prop :=
   M.A_SS ∧ M.B_SS ∧ M.OM_SS
 
 /-- Candidate `#1` from MPRV (2005) `58-survivors`:
     `f(f(f(v0,v2),v2),f(f(f(v2,v1),f(v0,v2)),f(f(v0,v0),v1))) = v2`. -/
-def Cand1 (M : ShefferMagma α) : Prop :=
+@[expose] def Cand1 (M : ShefferMagma α) : Prop :=
   ∀ v0 v1 v2 : α,
     M.op (M.op (M.op v0 v2) v2)
       (M.op (M.op (M.op v2 v1) (M.op v0 v2)) (M.op (M.op v0 v0) v1)) = v2
 
 /-- Candidate `#2` from MPRV (2005) `58-survivors`:
     `f(f(f(v0,v2),v2),f(f(f(v1,v2),f(v0,v2)),f(v1,f(v0,v0)))) = v2`. -/
-def Cand2 (M : ShefferMagma α) : Prop :=
+@[expose] def Cand2 (M : ShefferMagma α) : Prop :=
   ∀ v0 v1 v2 : α,
     M.op (M.op (M.op v0 v2) v2)
       (M.op (M.op (M.op v1 v2) (M.op v0 v2)) (M.op v1 (M.op v0 v0))) = v2
 
 /-- Candidate `#3` from MPRV (2005) `58-survivors`:
     `f(f(f(v0,v2),v2),f(f(v1,f(v0,v0)),f(f(v2,v1),f(v2,v0)))) = v2`. -/
-def Cand3 (M : ShefferMagma α) : Prop :=
+@[expose] def Cand3 (M : ShefferMagma α) : Prop :=
   ∀ v0 v1 v2 : α,
     M.op (M.op (M.op v0 v2) v2)
       (M.op (M.op v1 (M.op v0 v0)) (M.op (M.op v2 v1) (M.op v2 v0))) = v2
 
 /-- Candidate `#4` from MPRV (2005) `58-survivors`:
     `f(f(f(v0,v2),v2),f(f(v1,f(v0,v0)),f(f(v0,v2),f(v2,v1)))) = v2`. -/
-def Cand4 (M : ShefferMagma α) : Prop :=
+@[expose] def Cand4 (M : ShefferMagma α) : Prop :=
   ∀ v0 v1 v2 : α,
     M.op (M.op (M.op v0 v2) v2)
       (M.op (M.op v1 (M.op v0 v0)) (M.op (M.op v0 v2) (M.op v2 v1))) = v2
@@ -101,10 +106,10 @@ end ShefferMagma
 -/
 
 /-- Linear magma `f(x, y) = a * x + b * y` over a commutative ring `R`. -/
-def linearMagma {R : Type*} [CommRing R] (a b : R) : ShefferMagma R where
+private def linearMagma {R : Type*} [CommRing R] (a b : R) : ShefferMagma R where
   op x y := a * x + b * y
 
-lemma cand1_of_linear {R : Type*} [CommRing R] {a b : R}
+private lemma cand1_of_linear {R : Type*} [CommRing R] {a b : R}
     (h0 : a ^ 3 + 2 * a ^ 2 * b ^ 2 + a * b ^ 3 = 0)
     (h1 : a ^ 2 * b ^ 2 + b ^ 3 = 0)
     (h2 : a ^ 3 * b + a ^ 2 * b + a * b ^ 3 + a * b = 1) :
@@ -121,7 +126,7 @@ lemma cand1_of_linear {R : Type*} [CommRing R] {a b : R}
     _ = 0 * v0 + 0 * v1 + 1 * v2 := by rw [h0, h1, h2]
     _ = v2 := by ring
 
-lemma cand2_of_linear {R : Type*} [CommRing R] {a b : R}
+private lemma cand2_of_linear {R : Type*} [CommRing R] {a b : R}
     (h0 : a ^ 3 + a ^ 2 * b ^ 2 + a * b ^ 3 + b ^ 4 = 0)
     (h1 : a ^ 3 * b + a * b ^ 2 = 0)
     (h2 : a ^ 2 * b ^ 2 + a ^ 2 * b + a * b ^ 3 + a * b = 1) :
@@ -139,19 +144,19 @@ lemma cand2_of_linear {R : Type*} [CommRing R] {a b : R}
     _ = v2 := by ring
 
 /-- Countermodel to Candidate `#1`: `f(x, y) = 81*x + 111*y` on `ZMod 139`. -/
-def cand1Countermodel : ShefferMagma (ZMod 139) := linearMagma 81 111
+private def cand1Countermodel : ShefferMagma (ZMod 139) := linearMagma 81 111
 
-theorem cand1Countermodel_satisfies : cand1Countermodel.Cand1 :=
+private theorem cand1Countermodel_satisfies : cand1Countermodel.Cand1 :=
   cand1_of_linear (by decide) (by decide) (by decide)
 
-theorem cand1Countermodel_not_B_SS : ¬ cand1Countermodel.B_SS := by
+private theorem cand1Countermodel_not_B_SS : ¬ cand1Countermodel.B_SS := by
   intro h
   have h10 := h 1 0
   dsimp [cand1Countermodel, linearMagma] at h10
   revert h10
   decide
 
-theorem cand1Countermodel_not_isOML : ¬ cand1Countermodel.IsOML :=
+private theorem cand1Countermodel_not_isOML : ¬ cand1Countermodel.IsOML :=
   fun h => cand1Countermodel_not_B_SS h.2.1
 
 /-- Candidate `#1` is NOT a single axiom for orthomodular lattices. -/
@@ -160,19 +165,19 @@ theorem cand1_not_single_axiom :
   ⟨ZMod 139, cand1Countermodel, cand1Countermodel_satisfies, cand1Countermodel_not_isOML⟩
 
 /-- Countermodel to Candidate `#2`: `f(x, y) = 8*x + y` on `ZMod 13`. -/
-def cand2Countermodel : ShefferMagma (ZMod 13) := linearMagma 8 1
+private def cand2Countermodel : ShefferMagma (ZMod 13) := linearMagma 8 1
 
-theorem cand2Countermodel_satisfies : cand2Countermodel.Cand2 :=
+private theorem cand2Countermodel_satisfies : cand2Countermodel.Cand2 :=
   cand2_of_linear (by decide) (by decide) (by decide)
 
-theorem cand2Countermodel_not_B_SS : ¬ cand2Countermodel.B_SS := by
+private theorem cand2Countermodel_not_B_SS : ¬ cand2Countermodel.B_SS := by
   intro h
   have h10 := h 1 0
   dsimp [cand2Countermodel, linearMagma] at h10
   revert h10
   decide
 
-theorem cand2Countermodel_not_isOML : ¬ cand2Countermodel.IsOML :=
+private theorem cand2Countermodel_not_isOML : ¬ cand2Countermodel.IsOML :=
   fun h => cand2Countermodel_not_B_SS h.2.1
 
 /-- Candidate `#2` is NOT a single axiom for orthomodular lattices. -/
@@ -182,16 +187,16 @@ theorem cand2_not_single_axiom :
 
 /-- Elements of `GF(8) ≅ 𝔽₂[b]/(b³ + b² + 1)` represented by coordinates `(c0, c1, c2)`
     corresponding to `c0 + c1·b + c2·b²`. -/
-abbrev GF8 := ZMod 2 × ZMod 2 × ZMod 2
+private abbrev GF8 := ZMod 2 × ZMod 2 × ZMod 2
 
 /-- Countermodel to Candidate `#4` on `GF(8)`: `f(x, y) = (b + 1)·x + b·y` in `𝔽₂[b]/(b³ + b² + 1)`.
     In basis `(1, b, b²)`:
     - `b · (x0, x1, x2) = (x2, x0, x1 + x2)` (since `b³ = b² + 1`),
     - `(b + 1) · (x0, x1, x2) = (x0 + x2, x0 + x1, x1)` (since `2 = 0`). -/
-def cand4Countermodel : ShefferMagma GF8 where
+private def cand4Countermodel : ShefferMagma GF8 where
   op x y := (x.1 + x.2.2 + y.2.2, x.1 + x.2.1 + y.1, x.2.1 + y.2.1 + y.2.2)
 
-theorem cand4Countermodel_satisfies : cand4Countermodel.Cand4 := by
+private theorem cand4Countermodel_satisfies : cand4Countermodel.Cand4 := by
   rintro ⟨x0, x1, x2⟩ ⟨y0, y1, y2⟩ ⟨z0, z1, z2⟩
   dsimp [cand4Countermodel]
   simp only [Prod.mk.injEq]
@@ -206,14 +211,14 @@ theorem cand4Countermodel_satisfies : cand4Countermodel.Cand4 := by
   · ring_nf; simp only [h2, h3, h4, h6, h8]; ring
   · ring_nf; simp only [h4, h5, h6, h8]; ring
 
-theorem cand4Countermodel_not_B_SS : ¬ cand4Countermodel.B_SS := by
+private theorem cand4Countermodel_not_B_SS : ¬ cand4Countermodel.B_SS := by
   intro h
   have h10 := h (1, 0, 0) (0, 0, 0)
   dsimp [cand4Countermodel] at h10
   revert h10
   decide
 
-theorem cand4Countermodel_not_isOML : ¬ cand4Countermodel.IsOML :=
+private theorem cand4Countermodel_not_isOML : ¬ cand4Countermodel.IsOML :=
   fun h => cand4Countermodel_not_B_SS h.2.1
 
 /-- Candidate `#4` is NOT a single axiom for orthomodular lattices. -/
@@ -243,11 +248,11 @@ namespace OMWAL
 variable {α : Type*} (W : OMWAL α)
 
 /-- Bottom element `0 := 1'`. -/
-def bot : α := W.compl W.top
+@[expose] def bot : α := W.compl W.top
 
 /-- Conditional orthomodular absorption `EQ1` (instantiation of `FamE` / `#50` / `#51` at `q = 0`):
     `a ≤ b → b ≤ c → (b ∧ a') ∨ (c ∧ a) = b`. -/
-def EQ1 : Prop :=
+@[expose] def EQ1 : Prop :=
   ∀ a b c : α, W.le a b → W.le b c →
     W.join (W.meet b (W.compl a)) (W.meet c a) = b
 

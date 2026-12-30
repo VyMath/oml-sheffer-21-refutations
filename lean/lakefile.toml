@@ -1,7 +1,7 @@
 name = "MathProof"
 version = "0.1.0"
 keywords = ["math"]
-defaultTargets = ["MathProof"]
+defaultTargets = ["MathProof", "Challenge", "Solution"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -14,3 +14,11 @@ rev = "v4.37.1"
 
 [[lean_lib]]
 name = "MathProof"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
