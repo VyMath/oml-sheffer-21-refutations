@@ -8,7 +8,7 @@
       "name": "Wang, Haotian"
     }
   ],
-  "description": "Pure-kernel Lean 4 formal proofs (517 lines, zero sorry, standard axioms only) refuting 3 of the 4 open 3-variable length-21 Sheffer-stroke single-axiom candidates (#1 on Z_139, #2 on Z_13, #4 on F_8) left open by McCune, Padmanabhan, Rose, and Veroff (Algebra Universalis 52(4), 2005), together with a Lean 4 proof of well-founded / acyclic finite OMWAL completeness, an exhaustive Python countermodel verifier, and 23 archived Twee 2.6.1 equational logs. Candidate #3 and the 54 four-variable survivors remain open.",
+  "description": "AI-driven pure-kernel Lean 4 formalization (517 lines + 178-line Mathlib-only Challenge.lean, zero sorry, standard axioms only) refuting 3 of the 4 open 3-variable length-21 Sheffer-stroke single-axiom candidates (#1 on Z_139, #2 on Z_13, #4 on GF(8)) from McCune, Padmanabhan, Rose, and Veroff (Algebra Universalis 52(4), 2005; 58-survivors verified byte-for-byte), together with Acyclic Finite / Well-Founded OMWAL Completeness, exhaustive Python verification, and 23 external Twee 2.6.1 logs (not in Lean). Candidate #3 and the 54 four-variable survivors remain open. Mathematical discovery, formalization, and auditing were primarily performed by AI agents organized and maintained by Haotian Wang (review.status: agent-reviewed; no human mathematician peer review).",
   "keywords": [
     "orthomodular lattices",
     "Sheffer stroke",
@@ -17,5 +17,5 @@
     "Lean 4",
     "formal verification"
   ],
-  "notes": "Initial GitHub public disclosure (v1.0.0): 2026-12-29T17:21:49Z under Vvynot/oml-sheffer-21-refutations (transferred to VyMath/oml-sheffer-21-refutations on 2026-12-30 with permanent GitHub redirects preserved). AI systems assisted with search, countermodel discovery, Lean 4 formalization, scripting, and auditing under human direction; see AUTHORS.md for full disclosure."
+  "notes": "Initial GitHub public disclosure (v1.0.0): 2026-12-29T17:21:49Z under Vvynot/oml-sheffer-21-refutations; v1.0.1: 2026-12-30T03:53:18Z under VyMath/oml-sheffer-21-refutations; v1.1.0 (2026-12-30): Lean 4 module port, Palomar Challenge/Solution/formalization.yaml (agent-reviewed; no human peer review), and official preflight workflow."
 }

@@ -4,19 +4,21 @@ version: "v0.4"
 project:
   name: "Refutation of Three Open 3-Variable Length-21 Sheffer-Stroke OML Candidates and Acyclic Finite OMWAL Completeness"
   description: >-
-    Lean 4 formalization refuting 3 of the 4 open three-variable length-21
-    Sheffer-stroke single-axiom candidates (#1, #2, #4 in 58-survivors) left
-    open by McCune, Padmanabhan, Rose, and Veroff (Algebra Universalis 52(4),
-    2005) for orthomodular lattices (OML), via explicit finite linear magma
-    countermodels over ZMod 139, ZMod 13, and GF(8) = F_2[b]/(b^3+b^2+1) that
-    satisfy the candidate identity while failing the MPRV OML axiom B_SS.
-    Also formally proves an Acyclic Finite / Well-Founded OMWAL Completeness
-    Theorem: in any orthomodular weakly associative lattice (OMWAL) satisfying
-    conditional orthomodular absorption EQ1, the strict order relation has no
+    AI-driven Lean 4 formalization refuting 3 of the 4 open three-variable
+    length-21 Sheffer-stroke single-axiom candidates (#1, #2, #4 in
+    58-survivors) left open by McCune, Padmanabhan, Rose, and Veroff (Algebra
+    Universalis 52(4), 2005) for orthomodular lattices (OML), via explicit
+    finite linear magma countermodels over ZMod 139, ZMod 13, and
+    GF(8) = F_2[b]/(b^3+b^2+1) satisfying each candidate while failing the
+    MPRV OML axiom B_SS. Also formally proves Acyclic Finite / Well-Founded
+    OMWAL Completeness: in any orthomodular weakly associative lattice (OMWAL)
+    satisfying conditional orthomodular absorption EQ1, the strict order has no
     directed 3-cycle, and whenever it is well-founded (in particular, finite
     and acyclic), the derived order is transitive and the algebra is a full
     Sheffer-stroke OML. Candidate #3 and the 54 four-variable length-21
-    survivors remain open.
+    survivors remain open. Mathematical discovery, formalization, and auditing
+    were primarily performed by AI agents under human project organization and
+    maintenance; no human mathematician peer review has been conducted.
   authors:
     - "Haotian Wang"
   license: "MIT"
@@ -31,17 +33,19 @@ sources:
   - title: "Refutations of three 3-variable length-21 Sheffer-stroke OML candidates (#1, #2, #4) and well-founded / acyclic finite OMWAL + EQ1 completeness"
     authors:
       - "Haotian Wang"
-    id: "https://doi.org/10.5281/zenodo.25777426"
+    id: "https://doi.org/10.5281/zenodo.25777425"
     type: "original-proof"
     location: "https://github.com/VyMath/oml-sheffer-21-refutations"
     relationship: "other"
     note: >-
-      First formal presentation and proof of the countermodels refuting MPRV
-      (2005) candidates #1, #2, #4 and the OMWAL + EQ1 well-founded / acyclic
-      finite completeness theorem. A multi-channel prior-art search up to
-      2026-12-30 found no prior published refutation of candidates #1, #2, #4.
+      AI-agent-developed finite countermodels and Lean 4 formalization,
+      organized and maintained by Haotian Wang (listed per Leiden/Palomar
+      human-responsibility policy). Within searched channels up to 2026-12-30
+      UTC (arXiv, Scholar, Semantic Scholar, zbMATH, OpenAlex, Zenodo, GitHub,
+      UNM/Prover9/Mace4 pages, and Palomar's recent 200-entry feed), no earlier
+      refutations of MPRV candidates #1, #2, or #4 were located; absence from
+      searched channels does not establish global nonexistence.
     license: "MIT"
-    author_endorsement: "participated"
   - title: "Automated Discovery of Single Axioms for Ortholattices"
     authors:
       - "William McCune"
@@ -81,15 +85,14 @@ related_formalizations: []
 
 status:
   scope: >-
-    Fully formalized in Lean 4 (0 sorry, 0 native_decide, standard axioms
-    only): refutations of 3-variable length-21 candidates #1, #2, and #4
-    against the MPRV Sheffer-stroke 3-basis IsOML, plus the OMWAL + EQ1
-    no-3-cycle, well-founded transitivity, and acyclic finite OML completeness
-    theorems. Not formalized / open: candidate #3 (sole remaining 3-variable
-    survivor) and the 54 four-variable survivors remain open; the definitional
-    equivalence of {A_SS, B_SS, OM_SS} with join/meet/complement OMLs is cited
-    from MPRV (2005) rather than re-proved here; external Twee 2.6.1 equational
-    reduction logs in certificates/twee_proofs/ are not formalized in Lean 4.
+    Formalized in Lean 4 (0 sorry, 0 native_decide, standard axioms only):
+    refutations of 3-variable length-21 candidates #1, #2, and #4 against the
+    MPRV Sheffer-stroke 3-basis IsOML, plus the OMWAL + EQ1 no-3-cycle,
+    well-founded transitivity, and acyclic finite OML completeness theorems.
+    Not formalized / open: candidate #3 and the 54 four-variable survivors
+    remain open; definitional equivalence of {A_SS, B_SS, OM_SS} with
+    join/meet/complement OMLs is cited from MPRV (2005); external Twee 2.6.1
+    logs in certificates/twee_proofs/ are not formalized in Lean 4.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -97,46 +100,53 @@ status:
 automation:
   methods:
     - method: "agent"
-      models: ["LLM-assisted mathematical and Lean 4 workflow"]
-      framework: "Lean 4.37.1 + SymPy + Twee 2.6.1"
+      models:
+        - "AI coding and theorem-proving agents (exact per-lemma model logs not archived)"
+      framework: "AI-agent algebraic countermodel search, Lean 4 formalization, and independent agent auditing"
       tool_setup: >-
-        AI-assisted algebraic search and Lean 4 formalization; SymPy symbolic
-        resultant elimination discovered the linear magma countermodels over
-        ZMod 139, ZMod 13, and GF(8); Lean 4.37.1 kernel verified all proofs
-        via ring and decide without native_decide.
+        SymPy symbolic resultant elimination discovered the linear magma
+        countermodels over ZMod 139, ZMod 13, and GF(8); Lean 4.37.1 kernel
+        verified all proofs via ring and decide without native_decide;
+        independently replayed via Lake Comparator with nanoda_bin and con-ron.
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
-        hardware: "local Linux workstation"
-      prompting_notes: "n/a"
+        hardware: "Linux and macOS build environments"
+      prompting_notes: >-
+        Mathematical search, countermodel discovery, Lean 4 formalization,
+        verbatim cross-checking against MPRV (2005), and auditing were primarily
+        performed by AI agents. Haotian Wang organized and maintained the
+        repository and public archives and did not claim manual human proof
+        derivation or human mathematician peer review; see AUTHORS.md.
   spend_usd: "not tracked"
   notes: >-
-    All six compared theorems are checked by Lean 4.37.1 and replayed by
-    Comparator with bundled nanoda_bin and con-ron kernels. External Twee
-    2.6.1 logs in certificates/twee_proofs/ are explicitly excluded from the
-    Lean-verified scope.
+    Checked by Lean 4.37.1, Lake Comparator with nanoda_bin and con-ron,
+    GitHub Actions CI, and exhaustive Python evaluation. External Twee 2.6.1
+    logs are excluded from Lean-verified scope. No human mathematician peer
+    review has been performed.
 
 fidelity:
   divergences: >-
     A_SS, B_SS, OM_SS, and Cand1-Cand4 match McCune et al. (2005) and
-    58-survivors verbatim. Two scope boundaries are noted: (1) the
-    definitional equivalence between the Sheffer-stroke 3-basis IsOML and the
-    standard join/meet/complement OML axioms is established in MPRV (2005) and
-    not re-formalized here; (2) the compared refutation statements
-    cand1_not_single_axiom, cand2_not_single_axiom, and cand4_not_single_axiom
-    assert existence of a non-OML model (the finite witnesses ZMod 139,
-    ZMod 13, and GF(8) live in MathProof/OMLSheffer21.lean). OMWAL and EQ1
-    are original structural definitions rather than statements from MPRV 2005.
+    58-survivors verbatim. Scope boundaries: (1) definitional equivalence
+    between {A_SS, B_SS, OM_SS} and join/meet/complement OML axioms is cited
+    from MPRV (2005); (2) cand1_not_single_axiom, cand2_not_single_axiom, and
+    cand4_not_single_axiom assert existence of a non-OML model (finite
+    witnesses live in MathProof/OMLSheffer21.lean); (3) OMWAL and EQ1 are
+    structural definitions introduced here rather than from MPRV (2005).
 
 review:
-  status: "self-assessed"
+  status: "agent-reviewed"
   reviewers: []
   notes: >-
-    Author-verified against MPRV (2005) mccune_au_v16.tex, oml-ss.html, and
-    byte-for-byte SHA-256 comparison of 58-survivors; independently
-    cross-checked by scripts/verify.py (exhaustive triple evaluation on
-    Z_139, Z_13, F_8) and local Palomar Comparator verification with
-    nanoda_bin and con-ron.
+    Independent AI-agent audit verifying byte-for-byte SHA-256 identity with
+    MPRV (2005) 58-survivors, verbatim axiom definitions against
+    mccune_au_v16.tex and oml-ss.html, exhaustive Python evaluation over Z_139,
+    Z_13, and F_8, and local Lake Comparator verification with Lean default,
+    nanoda_bin, and con-ron. The human maintainer (Haotian Wang) organized and
+    maintained the repository and did not perform independent human
+    mathematician peer review; no external human mathematician peer review has
+    occurred.
 
 alignment:
   namespace: "OMLSheffer21"

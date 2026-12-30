@@ -19,13 +19,13 @@ jobs:
         working-directory: lean
         run: |
           lake exe cache get
-          lake build MathProof.OMLSheffer21
+          lake build MathProof Challenge Solution
       - name: Audit forbidden tokens and axioms
         working-directory: lean
         run: |
-          ! grep -nE '^[[:space:]]*(sorry|admit|axiom|unsafe)\b|\bnative_decide\b' MathProof/OMLSheffer21.lean | grep -vE '^[0-9]+:[[:space:]]*(--|/-|\*)'
+          ! grep -rnE '^[[:space:]]*(sorry|admit|axiom|unsafe)\b|\bnative_decide\b' MathProof/ Solution.lean | grep -vE '^[^:]+:[0-9]+:[[:space:]]*(--|/-|\*)'
           lake env lean --stdin << 'LEAN'
-          import MathProof.OMLSheffer21
+          import Solution
           #print axioms OMLSheffer21.cand1_not_single_axiom
           #print axioms OMLSheffer21.cand2_not_single_axiom
           #print axioms OMLSheffer21.cand4_not_single_axiom
