@@ -34,7 +34,7 @@ use three variables.
 
 ## Scope and Open Problems
 - Candidate `#3` (the remaining 3-variable length-21 survivor) and the 54 four-variable
-  length-21 survivors remain open.
+  length-21 survivors are left unresolved by this submission.
 - External Twee 2.6.1 equational reductions archived in `certificates/twee_proofs/` are not
   formalized in Lean and are excluded from this specification.
 -/

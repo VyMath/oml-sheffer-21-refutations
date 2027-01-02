@@ -8,7 +8,7 @@
       "name": "Wang, Haotian"
     }
   ],
-  "description": "AI-driven pure-kernel Lean 4 formalization (517 lines + 178-line Mathlib-only Challenge.lean, zero sorry, standard axioms only) refuting 3 of the 4 open 3-variable length-21 Sheffer-stroke single-axiom candidates (#1 on Z_139, #2 on Z_13, #4 on GF(8)) from McCune, Padmanabhan, Rose, and Veroff (Algebra Universalis 52(4), 2005; 58-survivors verified byte-for-byte), together with Acyclic Finite / Well-Founded OMWAL Completeness, exhaustive Python verification, and 23 external Twee 2.6.1 logs (not in Lean). Candidate #3 and the 54 four-variable survivors remain open. Mathematical discovery, formalization, and auditing were primarily performed by AI agents organized and maintained by Haotian Wang (review.status: agent-reviewed; no human mathematician peer review).",
+  "description": "AI-driven pure-kernel Lean 4 formalization (517 lines + 178-line Mathlib-only Challenge.lean, zero sorry, standard axioms only) refuting 3 of the 4 open 3-variable length-21 Sheffer-stroke single-axiom candidates (#1 on Z_139, #2 on Z_13, #4 on GF(8)) from McCune, Padmanabhan, Rose, and Veroff (Algebra Universalis 52(4), 2005; 58-survivors verified byte-for-byte), together with Acyclic Finite / Well-Founded OMWAL Completeness, exhaustive Python verification, and 23 external Twee 2.6.1 logs (not in Lean). Candidate #3 and the 54 four-variable survivors are left unresolved by this submission. Mathematical discovery, formalization, and auditing were primarily performed by AI agents organized and maintained by Haotian Wang (review.status: agent-reviewed; no human mathematician peer review).",
   "keywords": [
     "orthomodular lattices",
     "Sheffer stroke",

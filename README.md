@@ -10,7 +10,7 @@ This archive provides **Lean 4 kernel-verified refutations** of **3 of the 4** o
 3. **Candidate `#4` refuted (`OMLSheffer21.cand4_not_single_axiom`):** Satisfied by the non-OML linear magma $f(x,y) = (b+1)x + by$ over $\mathbb{F}_8 = \mathbb{F}_2[b]/(b^3+b^2+1)$ (`B_SS` fails at $((1,0,0),(0,0,0))$).
 4. **Well-Founded & Acyclic Finite OMWAL Completeness (`OMLSheffer21.OMWAL.eq1_no_three_cycle`, `wellFounded_eq1_trans`, `acyclic_finite_eq1_trans_and_isOML`):** Every OMWAL satisfying `EQ1` has no 3-cycle in `<`; if `<` is well-founded (in particular, if the algebra is finite and `<` is acyclic), then `≤` is transitive and the algebra is a genuine OML.
 
-*Scope boundary:* Candidate `#3` (the sole remaining 3-variable length-21 survivor) and the 54 four-variable length-21 survivors remain **open**. Additional Twee 2.6.1 equational reductions for Candidates `#50`/`#51` and `FamA`/`FamC4` are archived as external automated-theorem-prover logs in `certificates/twee_proofs/` and are **not** formalized in Lean 4.
+*Scope boundary:* Candidate `#3` (the remaining 3-variable length-21 survivor) and the 54 four-variable length-21 survivors are **left unresolved by this submission**. Additional Twee 2.6.1 equational reductions for Candidates `#50`/`#51` and `FamA`/`FamC4` are archived as external automated-theorem-prover logs in `certificates/twee_proofs/` and are **not** formalized in Lean 4.
 
 ## Key Documents
 - [`RESULTS.md`](RESULTS.md) — Exact mathematical statements, constructions, Lean scope, and limitations.

@@ -35,8 +35,8 @@ Let a `ShefferMagma α` be a binary operation `op : α → α → α`, and let `
 - `scripts/verify.py` exhaustively evaluates Candidates `#1` (all $139^3 = 2{,}685{,}619$ triples via NumPy), `#2` (all $13^3 = 2{,}197$ triples), and `#4` (all $8^3 = 512$ triples) and checks the 23 archived Twee proof logs in `certificates/twee_proofs/`.
 
 ## Limitations
-- Candidate `#3` (the sole remaining 3-variable length-21 candidate) remains **open**.
-- The 54 four-variable length-21 candidates (including `#50` and `#51`) remain **open** (whether `OMWAL + EQ1` admits an infinite or cyclic non-transitive model is open).
+- Candidate `#3` (the remaining 3-variable length-21 candidate) is **left unresolved by this submission** (no published refutation or proof was located in our search through `2026-12-30 UTC`).
+- The 54 four-variable length-21 candidates (including `#50` and `#51`) are **left unresolved by this submission** (whether `OMWAL + EQ1` admits an infinite or cyclic non-transitive model is left unresolved here).
 - Twee proof logs in `certificates/twee_proofs/` are external ATP proofs not re-checked inside Lean 4.
 
 ## References

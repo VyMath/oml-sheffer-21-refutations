@@ -16,7 +16,7 @@ project:
     directed 3-cycle, and whenever it is well-founded (in particular, finite
     and acyclic), the derived order is transitive and the algebra is a full
     Sheffer-stroke OML. Candidate #3 and the 54 four-variable length-21
-    survivors remain open. Mathematical discovery, formalization, and auditing
+    survivors are left unresolved by this submission. Mathematical discovery, formalization, and auditing
     were primarily performed by AI agents under human project organization and
     maintenance; no human mathematician peer review has been conducted.
   authors:
@@ -89,8 +89,8 @@ status:
     refutations of 3-variable length-21 candidates #1, #2, and #4 against the
     MPRV Sheffer-stroke 3-basis IsOML, plus the OMWAL + EQ1 no-3-cycle,
     well-founded transitivity, and acyclic finite OML completeness theorems.
-    Not formalized / open: candidate #3 and the 54 four-variable survivors
-    remain open; definitional equivalence of {A_SS, B_SS, OM_SS} with
+    Not formalized / unresolved: candidate #3 and the 54 four-variable survivors
+    are left unresolved by this submission; definitional equivalence of {A_SS, B_SS, OM_SS} with
     join/meet/complement OMLs is cited from MPRV (2005); external Twee 2.6.1
     logs in certificates/twee_proofs/ are not formalized in Lean 4.
   sorry_count: 0

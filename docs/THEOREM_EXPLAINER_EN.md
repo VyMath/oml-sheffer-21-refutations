@@ -27,4 +27,4 @@ Set $f(x,y) = 8x + y \pmod{13}$ and evaluate the LHS of Candidate `#2`, `f(f(f(v
 
 ## 4. Proof Mechanism & Open Scope
 - **Proof mechanism:** Expanding each length-21 equation over linear magmas $f(x,y) = ax + by$ gives three polynomial equations $P_0(a,b)=0, P_1(a,b)=0, P_2(a,b)=1$; resultant elimination yields prime moduli $139$, $13$, and $\mathbb{F}_8$. In Lean 4, each identity is proved in $O(1)$ by `ring` + `decide` on scalar coefficients (zero brute force, zero `native_decide`). The OMWAL theorem uses `WellFounded.induction`.
-- **What remains open:** Candidate `#3` (the sole remaining 3-variable length-21 survivor) and all 54 four-variable survivors remain **open**. External Twee 2.6.1 equational reductions (`certificates/twee_proofs/`) are not formalized in Lean.
+- **What is left unresolved by this submission:** Candidate `#3` (the remaining 3-variable length-21 survivor) and all 54 four-variable survivors are **left unresolved by this submission**. External Twee 2.6.1 equational reductions (`certificates/twee_proofs/`) are not formalized in Lean.
